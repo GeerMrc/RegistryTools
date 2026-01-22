@@ -1,8 +1,7 @@
 # RegistryTools 贡献指南
 
 **版本**: v0.2.1
-**更新日期**: 2026-01-11
-**项目**: RegistryTools - MCP Tool Registry Server
+**更新日期**: 2026-01-22
 
 感谢您对 RegistryTools 项目的关注！
 
@@ -62,53 +61,15 @@ RegistryTools 是一个独立的 MCP Tool Registry Server，提供通用的工�
 
 ---
 
-## 开发规范
+## 代码与质量标准
 
-### 代码规范
+详见: `docs/STANDARDS.md`
 
-- **Python 代码**: 遵循 PEP 8 规范
-- **格式化**: 使用 Black（line-length=100）
-- **类型检查**: 使用 Pyright 或 mypy
-- **代码检查**: 使用 Ruff
-
-### 文档规范
-
-- **格式**: 使用 Markdown
-- **语言**: 中文
-- **更新**: 代码变更时同步更新文档
-
-### Git 提交规范
-
-遵循 [Conventional Commits](https://www.conventionalcommits.org/) 规范：
-
-```
-type(scope): subject
-
-body
-
-footer
-```
-
-**类型（type）**：
-- `feat`: 新功能
-- `fix`: 问题修复
-- `docs`: 文档更新
-- `test`: 测试相关
-- `chore`: 构建工具或辅助工具的变动
-- `refactor`: 代码重构
-- `perf`: 性能优化
-- `ci`: CI 配置文件和脚本的变动
-- `style`: 代码格式调整
-
-**示例**：
-```
-feat(registry): add tool usage statistics tracking
-
-Implement usage frequency tracking for all registered tools.
-This enables cold/hot tool separation for optimization.
-
-Closes #1
-```
+| 类别 | 说明 |
+|------|------|
+| **代码规范** | Python 格式化（Black）、类型检查（mypy）、代码检查（Ruff） |
+| **测试规范** | 覆盖率要求 >= 80% |
+| **Git 规范** | Conventional Commits 提交规范 |
 
 ---
 
@@ -143,7 +104,7 @@ pytest tests/test_registry.py
 pytest --cov=registrytools --cov-report=html
 ```
 
-### 代码格式化
+### 代码质量检查
 
 ```bash
 # 格式化代码
@@ -151,6 +112,9 @@ black src/registrytools/ tests/
 
 # 代码检查
 ruff check src/registrytools/ tests/
+
+# 类型检查
+mypy src/registrytools/
 ```
 
 ---
@@ -166,6 +130,18 @@ ruff check src/registrytools/ tests/
 - MAJOR: 不兼容的 API 变更
 - MINOR: 向后兼容的功能新增
 - PATCH: 向后兼容的问题修复
+
+---
+
+## 相关文档
+
+| 文档 | 说明 |
+|------|------|
+| [DEVELOPMENT_WORKFLOW.md](./DEVELOPMENT_WORKFLOW.md) | 9 阶段开发流程 |
+| [STANDARDS.md](./STANDARDS.md) | 代码与质量标准 |
+| [CLAUDE.md](../CLAUDE.md) | Claude Code 开发指导 |
+| [TASK.md](./TASK.md) | 当前活跃任务 |
+| [TASK_ARCHIVE.md](./TASK_ARCHIVE.md) | 历史任务归档 |
 
 ---
 

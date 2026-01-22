@@ -91,65 +91,15 @@ src/registrytools/
 
 ---
 
-## Git 规范
+## 代码与质量标准
 
-### 分支策略
+详见: `docs/STANDARDS.md`
 
-```
-main (生产环境)
-  ├── develop (开发集成)
-  │     ├── feature/* (功能分支)
-  │     ├── fix/* (修复分支)
-  │     └── hotfix/* (紧急修复)
-  └── release/* (发布准备)
-```
-
-### 提交规范（Conventional Commits）
-
-```
-type(scope): subject
-
-body
-
-footer
-```
-
-**类型（type）**：
-- `feat`: 新功能
-- `fix`: 问题修复
-- `docs`: 文档更新
-- `test`: 测试相关
-- `chore`: 构建工具或辅助工具的变动
-- `refactor`: 代码重构
-- `perf`: 性能优化
-- `ci`: CI 配置文件和脚本的变动
-- `style`: 代码格式调整
-
-**提交内容摘要要求**：
-- 相关计划/前置任务状态
-- 当前阶段任务执行进度
-- 下一阶段开发建议
-
-### TASK.md 同步提交规范
-
-- 每阶段完成后必须更新 TASK.md
-- TASK.md 更新必须立即 git commit
-- 禁止批量延迟提交
-
----
-
-## 测试规范
-
-- **测试覆盖率要求**: > 80%
-- **所有公共方法必须有测试用例**
-- **运行测试**: `pytest`
-
-### 代码质量标准
-
-- **格式化**: Black (line-length=100)
-- **类型检查**: Pyright/mypy
-- **代码检查**: Ruff
-- **测试覆盖率**: > 80%
+| 类别 | 说明 | 文档 |
+|------|------|------|
+| **代码规范** | Python 格式化和检查标准 | [STANDARDS.md](docs/STANDARDS.md) |
+| **测试规范** | 覆盖率要求和测试命令 | [STANDARDS.md](docs/STANDARDS.md) |
+| **Git 规范** | 提交规范和分支策略 | [STANDARDS.md](docs/STANDARDS.md) |
 
 ---
 
@@ -158,8 +108,11 @@ footer
 | 文档 | 路径 | 说明 |
 |------|------|------|
 | 开发流程规范 | `docs/DEVELOPMENT_WORKFLOW.md` | 重要：9 阶段开发流程 |
-| 贡献指南 | `docs/CONTRIBUTING.md` | 贡献者指南 |
-| 任务追踪 | `docs/TASK.md` | Phase 0-41 完整历史 |
+| 代码与质量标准 | `docs/STANDARDS.md` | 统一的质量标准 |
+| 贡献指南 | `docs/CONTRIBUTING.md` | 贡献者快速上手 |
+| 任务追踪 | `docs/TASK.md` | 当前活跃任务 |
+| 历史任务归档 | `docs/TASK_ARCHIVE.md` | Phase 0-42 完整历史 |
+| 任务索引 | `docs/TASK_INDEX.md` | 历史任务快速查找 |
 | 架构设计 | `docs/ARCHITECTURE.md` | 系统架构说明 |
 | API 文档 | `docs/API.md` | MCP 工具 API |
 | 项目说明 | `README.md` | 用户指南 |
@@ -170,8 +123,8 @@ footer
 ## 当前状态
 
 - **版本**: v0.2.1（已发布 PyPI）
-- **当前阶段**: Phase 41 已完成
-- **项目进度**: 100%
+- **当前阶段**: Phase 43 进行中 - 项目开发规范化优化
+- **项目进度**: Phase 0-42 已完成，Phase 43 进行中
 
 ### 已完成的主要功能
 
