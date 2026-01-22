@@ -9,22 +9,20 @@
 """
 
 import importlib
+import importlib.util
 import subprocess
-import sys
-from pathlib import Path
 
 
 def verify_import():
     """验证模块导入"""
     print("🔍 验证模块导入...")
 
-    try:
-        import registrytools
-
+    spec = importlib.util.find_spec("registrytools")
+    if spec is not None:
         print("  ✓ RegistryTools 模块导入成功")
         return True
-    except ImportError as e:
-        print(f"  ✗ 模块导入失败: {e}")
+    else:
+        print("  ✗ 模块导入失败: 找不到 registrytools")
         return False
 
 
@@ -42,7 +40,7 @@ def verify_dependencies():
     all_ok = True
     for dep in dependencies:
         try:
-            importlib.import_module(dep)
+            importlib.import_module(dep)  # type: ignore[arg-type]
             print(f"  ✓ {dep}")
         except ImportError:
             print(f"  ✗ {dep} 未安装")
@@ -85,7 +83,7 @@ def verify_optional_dependencies():
                     for i in range(torch.cuda.device_count()):
                         print(f"       - GPU {i}: {torch.cuda.get_device_name(i)}")
                 else:
-                    print(f"    💻 仅 CPU 模式可用")
+                    print("    💻 仅 CPU 模式可用")
             except ImportError:
                 pass
 

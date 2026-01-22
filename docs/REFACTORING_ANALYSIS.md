@@ -94,7 +94,7 @@ RegistryTools/
 **高风险点**：
 1. **Git 历史**: 移动目录会导致 Git 历史记录复杂化
    - 缓解: 使用 `git mv` 而非系统 mv，保留历史
-   
+
 2. **已发布的 PyPI 包**: 如果已有用户安装了 `Registry-Tools`
    - 当前状态: v0.1.0 尚未发布（TASK.md 显示 Phase 9 未完成）
    - 优势: 这是进行重构的最佳时机！
@@ -208,10 +208,10 @@ RegistryTools/
    ```bash
    # Rint 代码检查
    ruff check src/registrytools/ tests/
-   
+
    # Black 格式检查
    black --check src/registrytools/ tests/
-   
+
    # MyPy 类型检查
    mypy src/registrytools/
    ```
@@ -220,10 +220,10 @@ RegistryTools/
    ```bash
    # 运行所有测试
    pytest tests/ -v
-   
+
    # 测试覆盖率
    pytest --cov=registrytools --cov-report=term-missing
-   
+
    # 目标: 所有测试通过，覆盖率 >= 88%（当前水平）
    ```
 
@@ -231,10 +231,10 @@ RegistryTools/
    ```bash
    # 构建 Wheel 包
    pipx run build
-   
+
    # 验证包可安装
    pip install --force-reinstall dist/Registry_Tools-*.whl
-   
+
    # 验证命令行入口
    registry-tools --help
    ```
@@ -243,7 +243,7 @@ RegistryTools/
    ```bash
    # STDIO 模式
    registry-tools --transport stdio
-   
+
    # HTTP 模式
    registry-tools --transport http --port 8000
    ```

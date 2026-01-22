@@ -8,6 +8,7 @@ License: MIT
 """
 
 from pathlib import Path
+
 from registrytools.registry.models import ToolMetadata
 from registrytools.storage.json_storage import JSONStorage
 

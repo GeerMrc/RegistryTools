@@ -97,9 +97,7 @@ def main() -> None:
   registry-tools api-key list
         """,
     )
-    parser.add_argument(
-        "--data-path", type=str, default=None, help="数据目录路径 (默认: ~/.RegistryTools)"
-    )
+    parser.add_argument("--data-path", type=str, default=None, help="数据目录路径 (默认: ~/.RegistryTools)")
     parser.add_argument(
         "--transport",
         type=str,
@@ -107,9 +105,7 @@ def main() -> None:
         default=None,
         help="传输协议: stdio (默认) 或 http",
     )
-    parser.add_argument(
-        "--host", type=str, default="127.0.0.1", help="HTTP 主机地址 (默认: 127.0.0.1)"
-    )
+    parser.add_argument("--host", type=str, default="127.0.0.1", help="HTTP 主机地址 (默认: 127.0.0.1)")
     parser.add_argument("--port", type=int, default=8000, help="HTTP 端口 (默认: 8000)")
     parser.add_argument("--path", type=str, default="/", help="HTTP 路径 (默认: /)")
     parser.add_argument(

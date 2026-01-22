@@ -8,6 +8,7 @@ License: MIT
 """
 
 from pathlib import Path
+
 from registrytools.registry.models import SearchMethod
 from registrytools.registry.registry import ToolRegistry
 from registrytools.search.bm25_search import BM25Search

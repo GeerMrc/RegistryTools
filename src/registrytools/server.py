@@ -158,10 +158,7 @@ def get_server_description() -> str:
         return custom_desc
 
     # 使用默认描述
-    default_description = (
-        "统一的 MCP 工具注册与搜索服务，用于发现和筛选可用工具，"
-        "提升任务执行工具调用准确性，复杂任务工具调用效率"
-    )
+    default_description = "统一的 MCP 工具注册与搜索服务，用于发现和筛选可用工具，" "提升任务执行工具调用准确性，复杂任务工具调用效率"
     logger.debug("使用默认服务器描述")
     return default_description
 
@@ -387,8 +384,7 @@ def _register_mcp_tools(
             except ValueError as err:
                 supported_methods = [m.value for m in SearchMethod]
                 raise ValueError(
-                    f"无效的搜索方法: {search_method}。"
-                    f"支持的方法: {', '.join(supported_methods)}"
+                    f"无效的搜索方法: {search_method}。" f"支持的方法: {', '.join(supported_methods)}"
                 ) from err
 
         # 执行搜索
@@ -673,8 +669,7 @@ def _register_mcp_tools(
             except ValueError as err:
                 supported_methods = [m.value for m in SearchMethod]
                 raise ValueError(
-                    f"无效的搜索方法: {search_method}。"
-                    f"支持的方法: {', '.join(supported_methods)}"
+                    f"无效的搜索方法: {search_method}。" f"支持的方法: {', '.join(supported_methods)}"
                 ) from err
 
         # search_hot_tools 不支持 embedding，自动回退到 bm25
@@ -867,8 +862,7 @@ def _create_server_with_storage(
 
             registry.register_searcher(SearchMethod.EMBEDDING, EmbeddingSearchLazyLoader())
             logger.info(
-                "Embedding 搜索器已注册（延迟加载模式，首次搜索时初始化模型）。"
-                "当前配置：REGISTRYTOOLS_SEARCH_METHOD=embedding"
+                "Embedding 搜索器已注册（延迟加载模式，首次搜索时初始化模型）。" "当前配置：REGISTRYTOOLS_SEARCH_METHOD=embedding"
             )
         except ImportError:
             logger.warning(

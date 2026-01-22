@@ -8,7 +8,6 @@
     python scripts/release/create-release.py [version]
 """
 
-import json
 import shutil
 import subprocess
 from datetime import datetime
@@ -48,9 +47,9 @@ def create_release_notes(version: str):
     # 从 CHANGELOG.md 提取变更
     changelog = Path("docs/CHANGELOG.md")
     if not changelog.exists():
-        content = "# Release Notes\n\nInitial release.\n"
+        print("  ⚠️  CHANGELOG.md 不存在，使用默认模板")
     else:
-        content = changelog.read_text(encoding="utf-8")
+        _ = changelog.read_text(encoding="utf-8")  # 读取以验证文件可访问
 
     # 创建发布说明文件
     release_notes = f"""# RegistryTools v{version} Release Notes
@@ -206,13 +205,13 @@ def main():
     print("=" * 60)
     print("✅ 发布包创建完成!")
     print("=" * 60)
-    print(f"\n📂 输出文件:")
+    print("\n📂 输出文件:")
     print(f"  - dist/registry-tools-{version}.tar.gz")
     print(f"  - dist/release-notes/v{version}.md")
-    print(f"\n📝 下一步:")
-    print(f"  1. 检查发布内容: ls -la dist/")
+    print("\n📝 下一步:")
+    print("  1. 检查发布内容: ls -la dist/")
     print(f"  2. 推送标签: git push origin v{version}")
-    print(f"  3. 发布到 PyPI: python -m twine upload dist/*")
+    print("  3. 发布到 PyPI: python -m twine upload dist/*")
 
     return 0
 

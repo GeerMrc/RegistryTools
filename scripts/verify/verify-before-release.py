@@ -8,9 +8,7 @@
     python scripts/verify/verify-before-release.py
 """
 
-import os
 import subprocess
-import sys
 from pathlib import Path
 
 
@@ -24,7 +22,7 @@ class Colors:
     RESET = "\033[0m"
 
 
-def print_check(name: str, passed: bool, message: str = ""):
+def print_check(name: str, passed: bool, message: str = "") -> None:
     """打印检查结果"""
     status = (
         f"{Colors.GREEN}✓ PASS{Colors.RESET}" if passed else f"{Colors.RED}✗ FAIL{Colors.RESET}"
@@ -34,7 +32,7 @@ def print_check(name: str, passed: bool, message: str = ""):
         print(f"    {message}")
 
 
-def verify_project_structure():
+def verify_project_structure() -> bool:
     """验证项目结构"""
     print(f"\n{Colors.BLUE}📁 验证项目结构{Colors.RESET}")
 
@@ -66,7 +64,7 @@ def verify_project_structure():
     return all_passed
 
 
-def verify_documentation_sync():
+def verify_documentation_sync() -> bool:
     """验证文档同步状态"""
     print(f"\n{Colors.BLUE}📖 验证文档同步{Colors.RESET}")
 

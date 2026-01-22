@@ -12,6 +12,7 @@ License: MIT
 """
 
 from pathlib import Path
+
 from registrytools.storage.json_storage import JSONStorage
 from registrytools.storage.sqlite_storage import SQLiteStorage
 
@@ -32,7 +33,7 @@ def migrate_json_to_sqlite(
     Returns:
         迁移的工具数量
     """
-    print(f"=== 从 JSON 迁移到 SQLite ===")
+    print("=== 从 JSON 迁移到 SQLite ===")
     print(f"源文件: {json_path}")
     print(f"目标文件: {sqlite_path}")
 
@@ -85,7 +86,7 @@ def migrate_sqlite_to_json(
     Returns:
         迁移的工具数量
     """
-    print(f"=== 从 SQLite 迁移到 JSON ===")
+    print("=== 从 SQLite 迁移到 JSON ===")
     print(f"源文件: {sqlite_path}")
     print(f"目标文件: {json_path}")
 
@@ -148,10 +149,10 @@ def main() -> None:
             count = migrate_json_to_sqlite(json_file, sqlite_file)
             if count > 0:
                 print(f"\n✓ 迁移成功！共迁移 {count} 个工具")
-                print(f"\n后续步骤：")
-                print(f"1. 设置环境变量：export REGISTRYTOOLS_STORAGE_BACKEND=sqlite")
-                print(f"2. 或使用 CLI 参数：registry-tools --storage-backend sqlite")
-                print(f"3. 确认 SQLite 工作正常后，可删除原 JSON 文件")
+                print("\n后续步骤：")
+                print("1. 设置环境变量：export REGISTRYTOOLS_STORAGE_BACKEND=sqlite")
+                print("2. 或使用 CLI 参数：registry-tools --storage-backend sqlite")
+                print("3. 确认 SQLite 工作正常后，可删除原 JSON 文件")
 
     elif has_sqlite and not has_json:
         # 场景 2: 只有 SQLite，迁移到 JSON
@@ -163,10 +164,10 @@ def main() -> None:
             count = migrate_sqlite_to_json(sqlite_file, json_file)
             if count > 0:
                 print(f"\n✓ 迁移成功！共迁移 {count} 个工具")
-                print(f"\n后续步骤：")
-                print(f"1. 设置环境变量：export REGISTRYTOOLS_STORAGE_BACKEND=json")
-                print(f"2. 或使用 CLI 参数：registry-tools --storage-backend json")
-                print(f"3. 确认 JSON 工作正常后，可删除原 SQLite 文件")
+                print("\n后续步骤：")
+                print("1. 设置环境变量：export REGISTRYTOOLS_STORAGE_BACKEND=json")
+                print("2. 或使用 CLI 参数：registry-tools --storage-backend json")
+                print("3. 确认 JSON 工作正常后，可删除原 SQLite 文件")
 
     elif has_json and has_sqlite:
         # 场景 3: 两者都存在

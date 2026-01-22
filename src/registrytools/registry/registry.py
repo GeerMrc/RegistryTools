@@ -416,9 +416,7 @@ class ToolRegistry:
         # 获取搜索器
         searcher = self._searchers.get(method)
         if searcher is None:
-            raise ValueError(
-                f"搜索方法 {method.value} 未注册。" f"请先使用 register_searcher() 注册搜索算法。"
-            )
+            raise ValueError(f"搜索方法 {method.value} 未注册。" f"请先使用 register_searcher() 注册搜索算法。")
 
         # 获取工具列表
         tools = list(self._tools.values())
@@ -460,9 +458,7 @@ class ToolRegistry:
         # 获取搜索器
         searcher = self._searchers.get(method)
         if searcher is None:
-            raise ValueError(
-                f"搜索方法 {method.value} 未注册。" f"请先使用 register_searcher() 注册搜索算法。"
-            )
+            raise ValueError(f"搜索方法 {method.value} 未注册。" f"请先使用 register_searcher() 注册搜索算法。")
 
         # 获取热工具和温工具（合并列表）
         hot_tools = list(self._hot_tools.values())

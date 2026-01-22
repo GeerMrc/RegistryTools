@@ -38,8 +38,8 @@ def create_mcp_package():
         "install_command": "pip install registry-tools",
         "mcp_config": {
             "command": "uvx",
-            "args": ["registry-tools", "--data-path", "~/.RegistryTools"]
-        }
+            "args": ["registry-tools", "--data-path", "~/.RegistryTools"],
+        },
     }
 
     manifest_path = dist_dir / "mcp-manifest.json"

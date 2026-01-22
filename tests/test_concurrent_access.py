@@ -307,7 +307,9 @@ class TestConcurrentStorageAccess:
             temp = (
                 ToolTemperature.HOT
                 if i < 10
-                else ToolTemperature.WARM if i < 40 else ToolTemperature.COLD
+                else ToolTemperature.WARM
+                if i < 40
+                else ToolTemperature.COLD
             )
             tool = ToolMetadata(
                 name=f"tool_{i}",

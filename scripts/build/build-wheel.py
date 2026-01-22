@@ -27,11 +27,7 @@ def clean_build():
 def build_wheel():
     """构建 Wheel 包"""
     print("📦 构建 Wheel 包...")
-    result = subprocess.run(
-        ["python", "-m", "build", "--wheel"],
-        capture_output=True,
-        text=True
-    )
+    result = subprocess.run(["python", "-m", "build", "--wheel"], capture_output=True, text=True)
     if result.returncode != 0:
         print("❌ 构建失败:")
         print(result.stderr)
