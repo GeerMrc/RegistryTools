@@ -1,0 +1,29 @@
+# 提交格式: type(scope): subject
+#
+# 类型 (type):
+#   feat     : 新功能
+#   fix      : 问题修复
+#   docs     : 文档更新
+#   test     : 测试相关
+#   chore    : 构建工具或辅助工具的变动
+#   refactor : 代码重构
+#   perf     : 性能优化
+#   ci       : CI 配置文件和脚本的变动
+#   style    : 代码格式调整
+#
+# 示例:
+#   feat(search): add BM25 search algorithm support
+#
+# 提交内容摘要要求:
+#   - 相关计划/前置任务状态
+#   - 当前阶段任务执行进度
+#   - 下一阶段开发建议
+#
+# 详细说明（可选）:
+#   - 为什么做这个改动?
+#   - 实现了什么功能?
+#   - 解决了什么问题?
+#
+# 关联 Issue（可选）:
+#   Closes #1
+#   Fixes #2
