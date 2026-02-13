@@ -123,19 +123,37 @@ claude mcp add --scope user --transport stdio RegistryTools -- uvx registry-tool
 
 使用 `claude mcp add-json` 命令直接通过 JSON 配置添加 MCP 服务器：
 
-**STDIO 本地服务器**：
+#### 快速配置（单行）
+
+**STDIO 模式**：
+```bash
+claude mcp add-json "RegistryTools" '{"command":"uvx","args":["registry-tools"]}' --scope user
+```
+
+**HTTP 模式**：
+```bash
+claude mcp add-json "RegistryTools-Remote" '{"url":"http://localhost:8000/mcp"}' --scope user
+```
+
+#### STDIO 模式完整配置
 
 **本地开发环境配置** (推荐用于开发):
 ```bash
 # 基础配置
-claude mcp add-json "RegistryTools" '{"command": "registry-tools"}' --scope user
+claude mcp add-json "RegistryTools" '{"command":"registry-tools"}' --scope user
 
-# 带环境变量
+# 完整配置（所有环境变量）
 claude mcp add-json "RegistryTools" '{
   "command": "registry-tools",
   "env": {
     "REGISTRYTOOLS_DATA_PATH": "~/.RegistryTools",
-    "REGISTRYTOOLS_LOG_LEVEL": "INFO"
+    "REGISTRYTOOLS_TRANSPORT": "stdio",
+    "REGISTRYTOOLS_LOG_LEVEL": "INFO",
+    "REGISTRYTOOLS_ENABLE_AUTH": "false",
+    "REGISTRYTOOLS_SEARCH_METHOD": "bm25",
+    "REGISTRYTOOLS_STORAGE_BACKEND": "json",
+    "REGISTRYTOOLS_DEVICE": "cpu",
+    "REGISTRYTOOLS_DESCRIPTION": "统一的 MCP 工具注册与搜索服务"
   }
 }' --scope user
 ```
@@ -143,27 +161,36 @@ claude mcp add-json "RegistryTools" '{
 **PyPI 发布后配置** (推荐用于生产):
 ```bash
 # 基础配置（使用 uvx）
-claude mcp add-json "RegistryTools" '{"command": "uvx", "args": ["registry-tools"]}' --scope user
+claude mcp add-json "RegistryTools" '{"command":"uvx","args":["registry-tools"]}' --scope user
 
-# 带环境变量
+# 完整配置（所有环境变量）
 claude mcp add-json "RegistryTools" '{
   "command": "uvx",
   "args": ["registry-tools"],
   "env": {
     "REGISTRYTOOLS_DATA_PATH": "~/.RegistryTools",
-    "REGISTRYTOOLS_LOG_LEVEL": "INFO"
+    "REGISTRYTOOLS_TRANSPORT": "stdio",
+    "REGISTRYTOOLS_LOG_LEVEL": "INFO",
+    "REGISTRYTOOLS_ENABLE_AUTH": "false",
+    "REGISTRYTOOLS_SEARCH_METHOD": "bm25",
+    "REGISTRYTOOLS_STORAGE_BACKEND": "json",
+    "REGISTRYTOOLS_DEVICE": "cpu",
+    "REGISTRYTOOLS_DESCRIPTION": "统一的 MCP 工具注册与搜索服务"
   }
 }' --scope user
 ```
 
-**Streamable HTTP 远程服务器**：
+#### HTTP 模式完整配置
+
+**无认证**：
 ```bash
-# 无认证
 claude mcp add-json "RegistryTools-Remote" '{
   "url": "http://localhost:8000/mcp"
 }' --scope user
+```
 
-# 使用 API Key 认证
+**使用 API Key 认证**：
+```bash
 claude mcp add-json "RegistryTools-Remote" '{
   "url": "http://localhost:8000/mcp",
   "headers": {
@@ -172,7 +199,21 @@ claude mcp add-json "RegistryTools-Remote" '{
 }' --scope user
 ```
 
-**配置范围**：
+#### 参数分类说明
+
+| 参数 | STDIO | HTTP | 说明 |
+|------|-------|------|------|
+| `REGISTRYTOOLS_DATA_PATH` | ✓ | ✓ | 数据存储目录 |
+| `REGISTRYTOOLS_TRANSPORT` | ✓ | - | 传输协议 |
+| `REGISTRYTOOLS_LOG_LEVEL` | ✓ | ✓ | 日志级别 |
+| `REGISTRYTOOLS_ENABLE_AUTH` | ✓ | ✓ | API Key 认证 |
+| `REGISTRYTOOLS_STORAGE_BACKEND` | ✓ | ✓ | 存储后端 |
+| `REGISTRYTOOLS_SEARCH_METHOD` | ✓ | ✓ | 搜索方法 |
+| `REGISTRYTOOLS_DEVICE` | ✓ | ✓ | Embedding 设备 |
+| `REGISTRYTOOLS_DESCRIPTION` | ✓ | ✓ | 服务器描述 |
+
+#### 配置范围
+
 ```bash
 # 项目级配置（可版本控制）
 claude mcp add-json "RegistryTools" '{...}' --scope project
@@ -193,21 +234,23 @@ Claude Code MCP 配置支持以下可选参数：
 | `description` | string | MCP 服务器描述信息 | `"统一的 MCP 工具注册与搜索服务"` |
 | `priority` | number | 服务器优先级（数字越小优先级越高） | `10` |
 
-**完整配置示例**：
+**带元数据字段的配置示例**：
 ```bash
 claude mcp add-json "RegistryTools" '{
   "command": "uvx",
   "args": ["registry-tools"],
   "env": {
-    "REGISTRYTOOLS_DATA_PATH": "$HOME/.RegistryTools",
+    "REGISTRYTOOLS_DATA_PATH": "~/.RegistryTools",
     "REGISTRYTOOLS_LOG_LEVEL": "INFO"
   },
-  "description": "统一的 MCP 工具注册与搜索服务，用于发现和筛选可用工具",
+  "description": "统一的 MCP 工具注册与搜索服务",
   "priority": 10
 }' --scope user
 ```
 
-> **注意**: `description` 和 `priority` 是 Claude Code 的元数据字段，用于在 MCP 服务器列表中显示和排序，不会传递给 MCP 服务器进程。
+> **注意**:
+> - `description` 和 `priority` 是 Claude Code 的元数据字段，用于在 MCP 服务器列表中显示和排序，不会传递给 MCP 服务器进程。
+> - 完整的环境变量配置参见上方 [STDIO 模式完整配置](#stdio-模式完整配置) 章节。
 
 ---
 
@@ -448,8 +491,9 @@ claude mcp add-json "RegistryTools" '{
         "REGISTRYTOOLS_LOG_LEVEL": "INFO",
         "REGISTRYTOOLS_ENABLE_AUTH": "false",
         "REGISTRYTOOLS_SEARCH_METHOD": "bm25",
+        "REGISTRYTOOLS_STORAGE_BACKEND": "json",
         "REGISTRYTOOLS_DEVICE": "cpu",
-        "REGISTRYTOOLS_DESCRIPTION": "统一的 MCP 工具注册与搜索服务，用于发现和筛选可用工具，提升任务执行工具调用准确性，复杂任务工具调用效率"
+        "REGISTRYTOOLS_DESCRIPTION": "统一的 MCP 工具注册与搜索服务"
       }
     }
   }
@@ -462,13 +506,14 @@ claude mcp add-json "RegistryTools" '{
   "command": "uvx",
   "args": ["registry-tools"],
   "env": {
-    "REGISTRYTOOLS_DATA_PATH": "$HOME/.RegistryTools",
+    "REGISTRYTOOLS_DATA_PATH": "~/.RegistryTools",
     "REGISTRYTOOLS_TRANSPORT": "stdio",
     "REGISTRYTOOLS_LOG_LEVEL": "INFO",
     "REGISTRYTOOLS_ENABLE_AUTH": "false",
     "REGISTRYTOOLS_SEARCH_METHOD": "bm25",
+    "REGISTRYTOOLS_STORAGE_BACKEND": "json",
     "REGISTRYTOOLS_DEVICE": "cpu",
-    "REGISTRYTOOLS_DESCRIPTION": "统一的 MCP 工具注册与搜索服务，用于发现和筛选可用工具，提升任务执行工具调用准确性，复杂任务工具调用效率"
+    "REGISTRYTOOLS_DESCRIPTION": "统一的 MCP 工具注册与搜索服务"
   }
 }' --scope user
 ```

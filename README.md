@@ -313,19 +313,37 @@ claude mcp add --scope user --transport stdio RegistryTools -- uvx registry-tool
 
 使用 `claude mcp add-json` 命令直接通过 JSON 配置添加 MCP 服务器：
 
-**STDIO 本地服务器**：
+##### 快速配置（单行）
+
+**STDIO 模式**：
+```bash
+claude mcp add-json "RegistryTools" '{"command":"uvx","args":["registry-tools"]}' --scope user
+```
+
+**HTTP 模式**：
+```bash
+claude mcp add-json "RegistryTools-Remote" '{"url":"http://localhost:8000/mcp"}' --scope user
+```
+
+##### STDIO 模式完整配置
 
 **本地开发配置** (用于开发):
 ```bash
 # 基础配置
-claude mcp add-json "RegistryTools" '{"command": "registry-tools"}' --scope user
+claude mcp add-json "RegistryTools" '{"command":"registry-tools"}' --scope user
 
-# 带环境变量
+# 完整配置（所有环境变量）
 claude mcp add-json "RegistryTools" '{
   "command": "registry-tools",
   "env": {
     "REGISTRYTOOLS_DATA_PATH": "~/.RegistryTools",
-    "REGISTRYTOOLS_LOG_LEVEL": "INFO"
+    "REGISTRYTOOLS_TRANSPORT": "stdio",
+    "REGISTRYTOOLS_LOG_LEVEL": "INFO",
+    "REGISTRYTOOLS_ENABLE_AUTH": "false",
+    "REGISTRYTOOLS_SEARCH_METHOD": "bm25",
+    "REGISTRYTOOLS_STORAGE_BACKEND": "json",
+    "REGISTRYTOOLS_DEVICE": "cpu",
+    "REGISTRYTOOLS_DESCRIPTION": "统一的 MCP 工具注册与搜索服务"
   }
 }' --scope user
 ```
@@ -333,27 +351,36 @@ claude mcp add-json "RegistryTools" '{
 **生产环境配置** (推荐用于生产):
 ```bash
 # 基础配置（使用 uvx）
-claude mcp add-json "RegistryTools" '{"command": "uvx", "args": ["registry-tools"]}' --scope user
+claude mcp add-json "RegistryTools" '{"command":"uvx","args":["registry-tools"]}' --scope user
 
-# 带环境变量
+# 完整配置（所有环境变量）
 claude mcp add-json "RegistryTools" '{
   "command": "uvx",
   "args": ["registry-tools"],
   "env": {
     "REGISTRYTOOLS_DATA_PATH": "~/.RegistryTools",
-    "REGISTRYTOOLS_LOG_LEVEL": "INFO"
+    "REGISTRYTOOLS_TRANSPORT": "stdio",
+    "REGISTRYTOOLS_LOG_LEVEL": "INFO",
+    "REGISTRYTOOLS_ENABLE_AUTH": "false",
+    "REGISTRYTOOLS_SEARCH_METHOD": "bm25",
+    "REGISTRYTOOLS_STORAGE_BACKEND": "json",
+    "REGISTRYTOOLS_DEVICE": "cpu",
+    "REGISTRYTOOLS_DESCRIPTION": "统一的 MCP 工具注册与搜索服务"
   }
 }' --scope user
 ```
 
-**Streamable HTTP 远程服务器**：
+##### HTTP 模式完整配置
+
+**无认证**：
 ```bash
-# 无认证
 claude mcp add-json "RegistryTools-Remote" '{
   "url": "http://localhost:8000/mcp"
 }' --scope user
+```
 
-# 使用 API Key 认证
+**使用 API Key 认证**：
+```bash
 claude mcp add-json "RegistryTools-Remote" '{
   "url": "http://localhost:8000/mcp",
   "headers": {
@@ -362,7 +389,21 @@ claude mcp add-json "RegistryTools-Remote" '{
 }' --scope user
 ```
 
-**配置范围**：
+##### 参数分类说明
+
+| 参数 | STDIO | HTTP | 说明 |
+|------|-------|------|------|
+| `REGISTRYTOOLS_DATA_PATH` | ✓ | ✓ | 数据存储目录 |
+| `REGISTRYTOOLS_TRANSPORT` | ✓ | - | 传输协议 |
+| `REGISTRYTOOLS_LOG_LEVEL` | ✓ | ✓ | 日志级别 |
+| `REGISTRYTOOLS_ENABLE_AUTH` | ✓ | ✓ | API Key 认证 |
+| `REGISTRYTOOLS_STORAGE_BACKEND` | ✓ | ✓ | 存储后端 |
+| `REGISTRYTOOLS_SEARCH_METHOD` | ✓ | ✓ | 搜索方法 |
+| `REGISTRYTOOLS_DEVICE` | ✓ | ✓ | Embedding 设备 |
+| `REGISTRYTOOLS_DESCRIPTION` | ✓ | ✓ | 服务器描述 |
+
+##### 配置范围
+
 ```bash
 # 项目级配置（可版本控制）
 claude mcp add-json "RegistryTools" '{...}' --scope project
@@ -408,30 +449,14 @@ RegistryTools 支持灵活的配置方式。完整配置说明请参见 [配置�
         "REGISTRYTOOLS_SEARCH_METHOD": "bm25",
         "REGISTRYTOOLS_STORAGE_BACKEND": "json",
         "REGISTRYTOOLS_DEVICE": "cpu",
-        "REGISTRYTOOLS_DESCRIPTION": "统一的 MCP 工具注册与搜索服务，用于发现和筛选可用工具，提升任务执行工具调用准确性，复杂任务工具调用效率"
+        "REGISTRYTOOLS_DESCRIPTION": "统一的 MCP 工具注册与搜索服务"
       }
     }
   }
 }
 ```
 
-**Claude Code 完整配置** (add-json 命令):
-```bash
-claude mcp add-json "RegistryTools" '{
-  "command": "uvx",
-  "args": ["registry-tools"],
-  "env": {
-    "REGISTRYTOOLS_DATA_PATH": "$HOME/.RegistryTools",
-    "REGISTRYTOOLS_TRANSPORT": "stdio",
-    "REGISTRYTOOLS_LOG_LEVEL": "INFO",
-    "REGISTRYTOOLS_ENABLE_AUTH": "false",
-    "REGISTRYTOOLS_SEARCH_METHOD": "bm25",
-    "REGISTRYTOOLS_STORAGE_BACKEND": "json",
-    "REGISTRYTOOLS_DEVICE": "cpu",
-    "REGISTRYTOOLS_DESCRIPTION": "统一的 MCP 工具注册与搜索服务，用于发现和筛选可用工具，提升任务执行工具调用准确性，复杂任务工具调用效率"
-  }
-}' --scope user
-```
+> **Claude Code add-json 配置**: 参见上方 [方式 3：JSON 配置命令](#方式-3json-配置命令-add-json) 章节的完整配置示例。
 
 **快速示例**:
 ```bash

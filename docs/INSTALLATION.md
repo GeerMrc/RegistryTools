@@ -451,6 +451,65 @@ services:
 }
 ```
 
+### Claude Code CLI
+
+使用 `claude mcp add-json` 命令快速配置：
+
+#### 快速配置（单行）
+
+**STDIO 模式**：
+```bash
+claude mcp add-json "RegistryTools" '{"command":"uvx","args":["registry-tools"]}' --scope user
+```
+
+**HTTP 模式**：
+```bash
+claude mcp add-json "RegistryTools-Remote" '{"url":"http://localhost:8000/mcp"}' --scope user
+```
+
+#### 完整配置（所有环境变量）
+
+**STDIO 模式**：
+```bash
+claude mcp add-json "RegistryTools" '{
+  "command": "uvx",
+  "args": ["registry-tools"],
+  "env": {
+    "REGISTRYTOOLS_DATA_PATH": "~/.RegistryTools",
+    "REGISTRYTOOLS_TRANSPORT": "stdio",
+    "REGISTRYTOOLS_LOG_LEVEL": "INFO",
+    "REGISTRYTOOLS_ENABLE_AUTH": "false",
+    "REGISTRYTOOLS_SEARCH_METHOD": "bm25",
+    "REGISTRYTOOLS_STORAGE_BACKEND": "json",
+    "REGISTRYTOOLS_DEVICE": "cpu",
+    "REGISTRYTOOLS_DESCRIPTION": "统一的 MCP 工具注册与搜索服务"
+  }
+}' --scope user
+```
+
+**HTTP 模式（带认证）**：
+```bash
+claude mcp add-json "RegistryTools-Remote" '{
+  "url": "http://localhost:8000/mcp",
+  "headers": {
+    "X-API-Key": "rtk_your_api_key_here"
+  }
+}' --scope user
+```
+
+#### 参数分类说明
+
+| 参数 | STDIO | HTTP | 说明 |
+|------|-------|------|------|
+| `REGISTRYTOOLS_DATA_PATH` | ✓ | ✓ | 数据存储目录 |
+| `REGISTRYTOOLS_TRANSPORT` | ✓ | - | 传输协议 |
+| `REGISTRYTOOLS_LOG_LEVEL` | ✓ | ✓ | 日志级别 |
+| `REGISTRYTOOLS_ENABLE_AUTH` | ✓ | ✓ | API Key 认证 |
+| `REGISTRYTOOLS_STORAGE_BACKEND` | ✓ | ✓ | 存储后端 |
+| `REGISTRYTOOLS_SEARCH_METHOD` | ✓ | ✓ | 搜索方法 |
+| `REGISTRYTOOLS_DEVICE` | ✓ | ✓ | Embedding 设备 |
+| `REGISTRYTOOLS_DESCRIPTION` | ✓ | ✓ | 服务器描述 |
+
 ### Cline (VSCode)
 
 在 `.cline/settings.json` 中配置：

@@ -567,8 +567,9 @@ Cline 是另一个流行的 VSCode AI 助手。
         "REGISTRYTOOLS_LOG_LEVEL": "INFO",
         "REGISTRYTOOLS_ENABLE_AUTH": "false",
         "REGISTRYTOOLS_SEARCH_METHOD": "bm25",
+        "REGISTRYTOOLS_STORAGE_BACKEND": "json",
         "REGISTRYTOOLS_DEVICE": "cpu",
-        "REGISTRYTOOLS_DESCRIPTION": "统一的 MCP 工具注册与搜索服务，用于发现和筛选可用工具，提升任务执行工具调用准确性，复杂任务工具调用效率"
+        "REGISTRYTOOLS_DESCRIPTION": "统一的 MCP 工具注册与搜索服务"
       }
     }
   }
@@ -581,13 +582,14 @@ claude mcp add-json "RegistryTools" '{
   "command": "uvx",
   "args": ["registry-tools"],
   "env": {
-    "REGISTRYTOOLS_DATA_PATH": "$HOME/.RegistryTools",
+    "REGISTRYTOOLS_DATA_PATH": "~/.RegistryTools",
     "REGISTRYTOOLS_TRANSPORT": "stdio",
     "REGISTRYTOOLS_LOG_LEVEL": "INFO",
     "REGISTRYTOOLS_ENABLE_AUTH": "false",
     "REGISTRYTOOLS_SEARCH_METHOD": "bm25",
+    "REGISTRYTOOLS_STORAGE_BACKEND": "json",
     "REGISTRYTOOLS_DEVICE": "cpu",
-    "REGISTRYTOOLS_DESCRIPTION": "统一的 MCP 工具注册与搜索服务，用于发现和筛选可用工具，提升任务执行工具调用准确性，复杂任务工具调用效率"
+    "REGISTRYTOOLS_DESCRIPTION": "统一的 MCP 工具注册与搜索服务"
   }
 }' --scope user
 ```
